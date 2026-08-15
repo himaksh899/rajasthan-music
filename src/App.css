@@ -1,0 +1,1520 @@
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+
+  overflow: hidden;
+
+  color: #f7efe1;
+
+  background: #080b12;
+}
+
+.hero::before {
+  content: "";
+
+  position: absolute;
+
+  inset: -2%;
+
+  background:
+    var(--background-image)
+    center / cover
+    no-repeat;
+
+  z-index: 0;
+
+  animation:
+    cinematic-breathe 22s ease-in-out infinite alternate;
+
+  will-change: transform;
+}
+
+@keyframes cinematic-breathe {
+  0% {
+    transform: scale(1.015);
+  }
+
+  50% {
+    transform: scale(1.028);
+  }
+
+  100% {
+    transform: scale(1.015);
+  }
+}
+
+
+/* =========================================================
+   CINEMATIC OVERLAY
+========================================================= */
+
+.hero-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  transition:
+    background 1.2s ease;
+}
+
+
+/* =========================================================
+   AMBIENT PARTICLES
+========================================================= */
+
+.ambient-particles {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+
+  left: var(--particle-left);
+
+  bottom: -20px;
+
+  width: var(--particle-size);
+  height: var(--particle-size);
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 231, 195, 0.98);
+
+  opacity:
+    var(--particle-opacity);
+
+  filter:
+    blur(var(--particle-blur));
+
+  box-shadow:
+    0 0 5px
+      rgba(255, 225, 181, 0.65),
+    0 0 12px
+      rgba(255, 214, 164, 0.35);
+
+  animation:
+    particle-rise
+    var(--particle-duration)
+    linear
+    var(--particle-delay)
+    infinite;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+@keyframes particle-rise {
+  0% {
+    transform:
+      translate3d(
+        0,
+        25px,
+        0
+      )
+      scale(0.55);
+
+    opacity: 0;
+  }
+
+  12% {
+    opacity:
+      var(--particle-opacity);
+  }
+
+  45% {
+    transform:
+      translate3d(
+        var(--particle-drift),
+        -42vh,
+        0
+      )
+      scale(1);
+  }
+
+  72% {
+    opacity:
+      var(--particle-opacity);
+  }
+
+  100% {
+    transform:
+      translate3d(
+        calc(var(--particle-drift) * -0.65),
+        -112vh,
+        0
+      )
+      scale(0.45);
+
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   TOP NAVIGATION
+========================================================= */
+
+.topbar {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 90px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 0 42px;
+
+  z-index: 6;
+}
+
+.top-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+}
+
+.icon-button,
+.nav-button {
+  border: none;
+
+  background: transparent;
+
+  color: #f8f0e3;
+
+  cursor: pointer;
+
+  font-size: 18px;
+
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    color 0.25s ease;
+}
+
+.icon-button:hover,
+.nav-button:hover {
+  transform: translateY(-2px);
+
+  opacity: 0.72;
+}
+
+.nav-button {
+  font-size: 14px;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
+.hero-content {
+  position: absolute;
+
+  top: 14%;
+  left: 50%;
+
+  width:
+    min(900px, 90%);
+
+  text-align: center;
+
+  z-index: 5;
+
+  transform:
+    translateX(-50%);
+}
+
+.ornament {
+  font-size: 22px;
+
+  margin-bottom: 10px;
+
+  opacity: 0.9;
+
+  animation:
+    ornament-breathe
+    5s ease-in-out infinite;
+}
+
+@keyframes ornament-breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+
+/* Gahaela title */
+
+.hero-content h1 {
+  margin: 0;
+
+  font-family:
+    "Gahaela",
+    serif;
+
+  font-size:
+    clamp(72px, 8vw, 130px);
+
+  font-weight: 400;
+
+  letter-spacing: 0.04em;
+
+  line-height: 0.9;
+
+  color: #f7efe1;
+
+  text-shadow:
+    0 3px 20px
+      rgba(0, 0, 0, 0.35);
+}
+
+
+/* Hindi title */
+
+.hindi-title {
+  margin-top: 22px;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(30px, 3vw, 46px);
+
+  letter-spacing: 0.08em;
+}
+
+
+/* Hindi tagline */
+
+.tagline {
+  margin-top: 12px;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 23px;
+
+  letter-spacing: 0.08em;
+
+  color: #ead7bd;
+}
+
+
+/* Subtitle */
+
+.subtitle {
+  margin-top: 13px;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 10px;
+
+  letter-spacing: 0.34em;
+
+  color:
+    rgba(247, 239, 225, 0.78);
+}
+
+.subtitle span {
+  margin: 0 8px;
+}
+
+
+/* =========================================================
+   MUSIC PLAYER
+========================================================= */
+
+.music-player {
+  position: absolute;
+
+  left: 50%;
+
+  bottom: 55px;
+
+  width:
+    min(820px, calc(100% - 60px));
+
+  padding: 18px 22px;
+
+  display: grid;
+
+  grid-template-columns:
+    1.15fr
+    1.45fr
+    auto;
+
+  align-items: center;
+
+  gap: 20px;
+
+  transform:
+    translateX(-50%);
+
+  background:
+    rgba(18, 13, 10, 0.58);
+
+  backdrop-filter:
+    blur(24px)
+    saturate(120%);
+
+  -webkit-backdrop-filter:
+    blur(24px)
+    saturate(120%);
+
+  border:
+    1px solid
+    rgba(255, 239, 215, 0.22);
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 20px 60px
+      rgba(0, 0, 0, 0.38),
+    0 4px 18px
+      rgba(0, 0, 0, 0.18),
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.10);
+
+  z-index: 5;
+
+  overflow: hidden;
+
+  transition:
+    background 1s ease,
+    border-color 1s ease,
+    box-shadow 1s ease;
+}
+
+.music-player::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 8%;
+  right: 8%;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 239, 215, 0.30),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   TRACK
+========================================================= */
+
+.track-info {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  min-width: 0;
+}
+
+.album-placeholder {
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  display: block;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(140, 91, 60, 0.95),
+      rgba(61, 39, 28, 0.95)
+    );
+
+  box-shadow:
+    0 6px 18px
+      rgba(0, 0, 0, 0.25);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.music-player:hover
+.album-placeholder {
+  transform:
+    scale(1.025);
+
+  box-shadow:
+    0 9px 23px
+      rgba(0, 0, 0, 0.30);
+}
+
+.track-info h2 {
+  margin: 0;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 15px;
+
+  font-weight: 500;
+
+  color: #f7efe1;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.track-info p {
+  margin: 4px 0 0;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 10px;
+
+  color:
+    rgba(247, 239, 225, 0.62);
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress-area {
+  width: 100%;
+}
+
+.progress-bar {
+  width: 100%;
+
+  height: 3px;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255, 255, 255, 0.16);
+
+  overflow: hidden;
+
+  cursor: pointer;
+}
+
+.progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    rgba(247, 239, 225, 0.92);
+
+  transition:
+    width 0.08s linear;
+}
+
+.time {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 7px;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 9px;
+
+  color:
+    rgba(247, 239, 225, 0.55);
+}
+
+
+/* =========================================================
+   PLAYER CONTROLS
+========================================================= */
+
+.player-controls {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+}
+
+.player-controls button,
+.secondary-controls button {
+  border: none;
+
+  background: transparent;
+
+  color: #f7efe1;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    color 0.2s ease;
+}
+
+.player-controls button:hover,
+.secondary-controls button:hover {
+  transform:
+    scale(1.08);
+
+  opacity: 0.8;
+}
+
+.play-button {
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius:
+    50% !important;
+
+  background:
+    rgba(247, 239, 225, 0.96)
+    !important;
+
+  color:
+    #352219
+    !important;
+
+  font-size: 15px;
+
+  box-shadow:
+    0 5px 16px
+      rgba(0, 0, 0, 0.22);
+}
+
+
+/* =========================================================
+   SECONDARY CONTROLS
+========================================================= */
+
+.secondary-controls {
+  grid-column: 1 / -1;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 32px;
+
+  padding-top: 10px;
+
+  border-top:
+    1px solid
+    rgba(255, 239, 215, 0.10);
+}
+
+.secondary-controls button {
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 10px;
+
+  letter-spacing: 0.05em;
+
+  color:
+    rgba(247, 239, 225, 0.70);
+}
+
+.secondary-controls button:hover {
+  color: #f7efe1;
+}
+
+
+/* =========================================================
+   ACTIVE CONTROLS
+========================================================= */
+
+.active-control {
+  color:
+    #f0d6a5
+    !important;
+
+  text-shadow:
+    0 0 12px
+      rgba(240, 214, 165, 0.55);
+}
+
+.favorite.active-control {
+  color:
+    #e9b7a6
+    !important;
+
+  text-shadow:
+    0 0 15px
+      rgba(233, 183, 166, 0.45);
+}
+
+
+/* =========================================================
+   VOLUME
+========================================================= */
+
+.volume-control {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color:
+    rgba(247, 239, 225, 0.70);
+
+  font-size: 10px;
+}
+
+.volume-control input {
+  width: 70px;
+
+  height: 3px;
+
+  appearance: none;
+
+  background:
+    rgba(255, 255, 255, 0.20);
+
+  border-radius: 20px;
+
+  cursor: pointer;
+}
+
+.volume-control input::-webkit-slider-thumb {
+  appearance: none;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  background:
+    #f7efe1;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   SONG DRAWER
+========================================================= */
+
+.drawer-backdrop {
+  position: fixed;
+
+  inset: 0;
+
+  background:
+    rgba(0, 0, 0, 0.38);
+
+  backdrop-filter:
+    blur(5px);
+
+  -webkit-backdrop-filter:
+    blur(5px);
+
+  z-index: 20;
+}
+
+.songs-drawer {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  width:
+    min(390px, 90vw);
+
+  padding: 34px 26px;
+
+  background:
+    rgba(25, 17, 12, 0.88);
+
+  backdrop-filter:
+    blur(28px);
+
+  -webkit-backdrop-filter:
+    blur(28px);
+
+  border-right:
+    1px solid
+    rgba(255, 239, 215, 0.15);
+
+  box-shadow:
+    20px 0 70px
+      rgba(0, 0, 0, 0.30);
+
+  color: #f7efe1;
+
+  z-index: 21;
+
+  animation:
+    drawer-in 0.35s ease forwards;
+
+  overflow-y: auto;
+}
+
+@keyframes drawer-in {
+  from {
+    transform:
+      translateX(-100%);
+  }
+
+  to {
+    transform:
+      translateX(0);
+  }
+}
+
+.drawer-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  padding-bottom: 22px;
+
+  border-bottom:
+    1px solid
+    rgba(255, 239, 215, 0.10);
+}
+
+.drawer-header span,
+.floating-panel > span {
+  font-size: 9px;
+
+  letter-spacing: 0.30em;
+
+  color:
+    rgba(247, 239, 225, 0.55);
+}
+
+.drawer-header h2 {
+  margin-top: 8px;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 27px;
+
+  font-weight: 400;
+}
+
+.drawer-header button {
+  border: none;
+
+  background: transparent;
+
+  color: #f7efe1;
+
+  font-size: 26px;
+
+  cursor: pointer;
+}
+
+.song-count {
+  margin: 20px 0;
+
+  font-size: 9px;
+
+  letter-spacing: 0.20em;
+
+  color:
+    rgba(247, 239, 225, 0.45);
+}
+
+
+/* =========================================================
+   SONG LIST
+========================================================= */
+
+.song-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.song-item {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    50px 1fr auto;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 9px;
+
+  border:
+    1px solid
+    transparent;
+
+  border-radius: 12px;
+
+  background: transparent;
+
+  color: #f7efe1;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border 0.25s ease,
+    transform 0.25s ease;
+}
+
+.song-item:hover {
+  background:
+    rgba(255, 239, 215, 0.06);
+
+  transform:
+    translateX(3px);
+}
+
+.song-item.selected-song {
+  background:
+    rgba(255, 239, 215, 0.09);
+
+  border-color:
+    rgba(255, 239, 215, 0.12);
+}
+
+.song-item img {
+  width: 50px;
+  height: 50px;
+
+  object-fit: cover;
+
+  border-radius: 9px;
+}
+
+.song-item strong {
+  display: block;
+
+  font-size: 9px;
+
+  color:
+    rgba(247, 239, 225, 0.40);
+
+  margin-bottom: 3px;
+}
+
+.song-item span {
+  display: block;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 14px;
+}
+
+.song-item small {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 9px;
+
+  color:
+    rgba(247, 239, 225, 0.50);
+}
+
+
+/* =========================================================
+   FLOATING PANELS
+========================================================= */
+
+.floating-panel {
+  position: fixed;
+
+  right: 32px;
+  top: 82px;
+
+  width: 270px;
+
+  padding: 24px;
+
+  background:
+    rgba(22, 15, 11, 0.84);
+
+  backdrop-filter:
+    blur(25px);
+
+  -webkit-backdrop-filter:
+    blur(25px);
+
+  border:
+    1px solid
+    rgba(255, 239, 215, 0.18);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 20px 70px
+      rgba(0, 0, 0, 0.38);
+
+  color: #f7efe1;
+
+  z-index: 15;
+
+  animation:
+    panel-in 0.25s ease forwards;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(-8px)
+      scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+.panel-close {
+  position: absolute;
+
+  right: 17px;
+  top: 14px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #f7efe1;
+
+  font-size: 20px;
+
+  cursor: pointer;
+}
+
+.floating-panel h3 {
+  margin:
+    10px 0 18px;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 18px;
+
+  font-weight: 400;
+}
+
+
+/* =========================================================
+   SLEEP PANEL
+========================================================= */
+
+.sleep-panel
+> button:not(.panel-close) {
+  width: 100%;
+
+  padding: 10px 0;
+
+  margin-top: 5px;
+
+  border:
+    1px solid
+    rgba(255, 239, 215, 0.08);
+
+  border-radius: 8px;
+
+  background:
+    rgba(255, 239, 215, 0.04);
+
+  color: #f7efe1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sleep-panel
+> button:not(.panel-close):hover {
+  background:
+    rgba(255, 239, 215, 0.10);
+
+  transform:
+    translateX(2px);
+}
+
+.cancel-button {
+  color:
+    #e7b9a2 !important;
+}
+
+
+/* =========================================================
+   BACKGROUND SELECTOR
+========================================================= */
+
+.background-option {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 8px;
+
+  margin-top: 7px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  background:
+    rgba(255, 239, 215, 0.04);
+
+  color: #f7efe1;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  transition:
+    background 0.2s ease;
+}
+
+.background-option:hover {
+  background:
+    rgba(255, 239, 215, 0.10);
+}
+
+.background-option img {
+  width: 45px;
+  height: 34px;
+
+  object-fit: cover;
+
+  border-radius: 6px;
+}
+
+.background-option span {
+  font-size: 11px;
+}
+
+.coming-soon {
+  margin-top: 15px;
+
+  font-size: 9px;
+
+  line-height: 1.5;
+
+  color:
+    rgba(247, 239, 225, 0.40);
+}
+
+
+/* =========================================================
+   NORMAL
+========================================================= */
+
+.dark-mode-normal .hero-overlay {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 10, 7, 0.14) 0%,
+      rgba(15, 10, 7, 0.02) 42%,
+      rgba(10, 7, 5, 0.18) 100%
+    );
+}
+
+
+/* =========================================================
+   DARK
+========================================================= */
+
+.dark-mode-dark .hero-overlay {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 8, 17, 0.15) 0%,
+      rgba(3, 7, 15, 0.12) 45%,
+      rgba(1, 4, 9, 0.42) 100%
+    );
+}
+
+
+/* =========================================================
+   DARKER
+========================================================= */
+
+.dark-mode-darker .hero-overlay {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 7, 16, 0.24) 0%,
+      rgba(2, 6, 14, 0.24) 45%,
+      rgba(1, 3, 8, 0.60) 100%
+    );
+}
+
+
+/* =========================================================
+   DEEP NIGHT
+========================================================= */
+
+.dark-mode-darkest .hero-overlay {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(2, 6, 15, 0.34) 0%,
+      rgba(2, 5, 12, 0.40) 45%,
+      rgba(0, 2, 6, 0.76) 100%
+    );
+}
+
+
+/* =========================================================
+   NIGHT PARTICLES
+========================================================= */
+
+.dark-mode-dark .particle,
+.dark-mode-darker .particle,
+.dark-mode-darkest .particle {
+  background:
+    rgba(220, 230, 235, 0.90);
+
+  box-shadow:
+    0 0 5px
+      rgba(210, 228, 255, 0.80),
+    0 0 14px
+      rgba(192, 218, 255, 0.48);
+}
+
+.dark-mode-darker .particle {
+  opacity: 0.20;
+}
+
+.dark-mode-darkest .particle {
+  opacity: 0.18;
+
+  box-shadow:
+    0 0 5px
+      rgba(215, 232, 255, 0.85),
+    0 0 17px
+      rgba(190, 216, 255, 0.55);
+}
+
+
+/* =========================================================
+   NIGHT PLAYER
+========================================================= */
+
+.dark-mode-dark .music-player,
+.dark-mode-darker .music-player,
+.dark-mode-darkest .music-player {
+  background:
+    rgba(5, 8, 14, 0.60);
+
+  border-color:
+    rgba(235, 240, 235, 0.16);
+
+  box-shadow:
+    0 20px 65px
+      rgba(0, 0, 0, 0.50),
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.07);
+}
+
+.dark-mode-darker .music-player {
+  background:
+    rgba(4, 7, 13, 0.68);
+}
+
+.dark-mode-darkest .music-player {
+  background:
+    rgba(2, 5, 10, 0.78);
+}
+
+
+/* =========================================================
+   NIGHT TITLE
+========================================================= */
+
+.dark-mode-dark .hero-content h1,
+.dark-mode-darker .hero-content h1,
+.dark-mode-darkest .hero-content h1 {
+  color:
+    #f0eee7;
+
+  text-shadow:
+    0 3px 25px
+      rgba(0, 0, 0, 0.65);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 800px) {
+
+  .hero::before {
+    animation:
+      cinematic-breathe
+      28s ease-in-out
+      infinite alternate;
+  }
+
+  .ambient-particles {
+    opacity: 0.55;
+  }
+
+  .topbar {
+    height: 75px;
+
+    padding: 0 22px;
+  }
+
+  .hero-content {
+    top: 18%;
+
+    width:
+      calc(100% - 30px);
+  }
+
+  .hero-content h1 {
+    font-size:
+      clamp(58px, 14vw, 90px);
+  }
+
+  .hindi-title {
+    font-size: 32px;
+  }
+
+  .tagline {
+    font-size: 18px;
+  }
+
+  .subtitle {
+    font-size: 8px;
+
+    letter-spacing: 0.25em;
+  }
+
+  .music-player {
+    bottom: 25px;
+
+    width:
+      calc(100% - 30px);
+
+    padding: 15px 17px;
+
+    grid-template-columns:
+      1fr auto;
+
+    gap: 13px;
+
+    border-radius: 17px;
+  }
+
+  .album-placeholder {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 10px;
+  }
+
+  .track-info h2 {
+    font-size: 13px;
+  }
+
+  .track-info p {
+    font-size: 9px;
+  }
+
+  .progress-area {
+    grid-column: 1 / -1;
+
+    grid-row: 2;
+  }
+
+  .player-controls {
+    grid-column: 2;
+
+    grid-row: 1;
+
+    gap: 8px;
+  }
+
+  .player-controls button {
+    font-size: 13px;
+  }
+
+  .play-button {
+    width: 38px;
+    height: 38px;
+
+    font-size: 13px;
+  }
+
+  .secondary-controls {
+    grid-column: 1 / -1;
+
+    gap: 16px;
+
+    flex-wrap: wrap;
+
+    padding-top: 8px;
+  }
+
+  .secondary-controls button {
+    font-size: 8px;
+  }
+
+  .volume-control input {
+    width: 55px;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .top-actions {
+    gap: 9px;
+  }
+
+  .nav-button {
+    font-size: 12px;
+  }
+
+  .icon-button {
+    font-size: 16px;
+  }
+
+  .music-player {
+    width:
+      calc(100% - 20px);
+
+    bottom: 15px;
+
+    padding: 13px 14px;
+  }
+
+  .secondary-controls {
+    gap: 12px;
+  }
+
+  .volume-control {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .particle,
+  .ornament {
+    animation: none !important;
+  }
+}
